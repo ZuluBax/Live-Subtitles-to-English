@@ -1,0 +1,9 @@
+models/
+.venv/
+__pycache__/
+.pytest_cache/
+samples/
+# personal / private: never publish
+helper/glossary.txt
+DEVELOPMENT_STATUS.md
+PRIVATE_NOTES.md

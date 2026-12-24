@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Subtitle display harness</title>
+<link rel="stylesheet" href="../extension/content.css">
+<!-- Stand-in for Chrome's extension APIs so content.js can run in a plain browser page. -->
+<script>
+  window.chrome = {
+    storage: { local: { get: async () => ({}), set: async () => {} }, onChanged: { addListener() {} } },
+    runtime: { onMessage: { addListener(fn) { window.__send = fn; } } },
+  };
+</script></head>
+<body style="margin:0;background:#222">
+  <div data-a-target="video-player" style="position:relative;width:640px;height:360px;background:#345"></div>
+  <script src="../extension/content.js"></script>
+</body></html>

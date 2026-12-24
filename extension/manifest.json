@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Live Subtitles to English",
+  "version": "0.5.2",
+  "description": "Live English subtitles for streams in other languages, made on your own PC by a local helper.",
+  "permissions": ["tabCapture", "offscreen", "storage", "activeTab"],
+  "host_permissions": ["http://127.0.0.1:8765/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Stream subtitles" },
+  "content_scripts": [
+    { "matches": ["https://www.twitch.tv/*"], "js": ["content.js"], "css": ["content.css"] }
+  ]
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Stream subtitles</title>
+<style>
+  :root { --bg: #ffffff; --fg: #1a1a1a; --hint: #555555; --ctl: #f0f0f0; --border: #767676; color-scheme: light; }
+  /* No saved choice: follow the computer's own dark setting */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #1e1e1e; --fg: #ececec; --hint: #b3b3b3; --ctl: #2d2d2d; --border: #8a8a8a; color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --bg: #1e1e1e; --fg: #ececec; --hint: #b3b3b3; --ctl: #2d2d2d; --border: #8a8a8a; color-scheme: dark; }
+  body { font: 14px Arial, sans-serif; width: 290px; margin: 12px; background: var(--bg); color: var(--fg); }
+  button, select { background: var(--ctl); color: var(--fg); border: 1px solid var(--border); border-radius: 4px; }
+  button { width: 100%; padding: 10px; font-size: 15px; cursor: pointer; }
+  button:disabled { opacity: 0.6; cursor: not-allowed; }
+  :focus-visible { outline: 3px solid #4d90fe; outline-offset: 2px; }
+  #reset { font-size: 13px; padding: 6px; margin-top: 12px; }
+  label { display: block; margin-top: 10px; }
+  select { width: 100%; padding: 4px; margin-top: 2px; }
+  .switch { display: flex; align-items: center; gap: 8px; margin-top: 14px; cursor: pointer; }
+  .switch input { width: 18px; height: 18px; margin: 0; cursor: pointer; }
+  #status { margin-top: 10px; min-height: 2.6em; }
+  .hint { color: var(--hint); font-size: 12px; margin: 2px 0 0; }
+</style></head>
+<body>
+  <button id="toggle" type="button">Start subtitles</button>
+  <p id="status" role="status"></p>
+
+  <label for="lang">Language she speaks
+    <select id="lang"><option value="auto">Auto-detect (can guess wrong on short clips)</option><option value="de">German</option><option value="es">Spanish</option><option value="fr">French</option><option value="it">Italian</option><option value="pt">Portuguese</option><option value="nl">Dutch</option><option value="pl">Polish</option><option value="ru">Russian</option><option value="uk">Ukrainian</option><option value="tr">Turkish</option><option value="ar">Arabic</option><option value="hi">Hindi</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="zh">Chinese</option><option value="sv">Swedish</option><option value="no">Norwegian</option><option value="da">Danish</option><option value="fi">Finnish</option><option value="cs">Czech</option><option value="ro">Romanian</option><option value="hu">Hungarian</option><option value="el">Greek</option><option value="id">Indonesian</option><option value="th">Thai</option><option value="vi">Vietnamese</option><option value="he">Hebrew</option></select>
+  </label>
+  <label for="speed">Speed
+    <select id="speed">
+      <option value="fast">Fastest (less accurate)</option>
+      <option value="balanced">Balanced</option>
+      <option value="accurate">Most accurate (slower)</option>
+    </select>
+  </label>
+  <label for="size">Text size
+    <select id="size">
+      <option value="18">Small</option><option value="24">Medium</option>
+      <option value="32">Large</option><option value="42">Extra large</option>
+    </select>
+  </label>
+  <label for="color">Text colour
+    <select id="color"><option value="white">White</option><option value="yellow">Yellow</option><option value="cyan">Cyan</option></select>
+  </label>
+  <label for="bg">Background
+    <select id="bg"><option value="dim">Dark, see-through</option><option value="solid">Solid black</option><option value="none">None (outlined text)</option></select>
+  </label>
+  <label class="switch" for="preview"><input type="checkbox" id="preview" role="switch"> Show words while she is talking</label>
+  <p class="hint">Quicker, but the line can change a little as she finishes her sentence.</p>
+  <label class="switch" for="save"><input type="checkbox" id="save" role="switch"> Save samples to check accuracy</label>
+  <p class="hint">Saves each finished sentence's audio and subtitle on this PC only. A red REC shows on the icon while it is on. Off by default.</p>
+  <label class="switch" for="dark"><input type="checkbox" id="dark" role="switch"> Dark mode</label>
+  <p class="hint">Tip: drag the subtitles on the video to move them.</p>
+  <button id="reset" type="button">Put subtitles back at the bottom</button>
+  <script type="module" src="popup.js"></script>
+</body></html>

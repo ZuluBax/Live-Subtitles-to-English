@@ -1,0 +1,6 @@
+# Names and terms Whisper should spell correctly. One per line. Lines starting with # are ignored.
+# Copy this file to glossary.txt (same folder) and edit it. Changes apply to the next subtitle, no restart needed.
+# Good candidates: the streamer's name, regular viewers' nicknames, the game's special words, catchphrases.
+# Example (delete these and add your own):
+ExampleStreamer
+ExampleGame
